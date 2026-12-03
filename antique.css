@@ -1,0 +1,71 @@
+/* Original stone-and-bronze skin. The teaching flow and stored records are unchanged. */
+:root{--ink:#35392c;--muted-ink:#696249;--stone-grain:url('./assets/limestone-grain.svg');--stone-light:linear-gradient(165deg,#fff5db 0%,#e9d9b7 48%,#d7c09a 100%);--stone-dark:linear-gradient(165deg,#72704e 0%,#55583f 48%,#424a35 100%);--stone-edge:#ad946d;--bronze:#927139}
+body{color:var(--ink);background:#d9ceb0 url('./assets/ancient-forum.svg') center top / cover fixed no-repeat}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:var(--stone-grain);opacity:.55}
+.flow-shell{position:relative;isolation:isolate}
+.flow-shell .main{background:linear-gradient(90deg,#f6eddcdd,#fbf6eaf5 8%,#fbf6eaf5 92%,#f6eddcdd);box-shadow:0 0 65px #5d4d2a20;border-left:1px solid #fff6df88;border-right:1px solid #fff6df88}
+.flow-shell .flow-top{position:relative;min-height:122px;border-bottom:0;padding:15px 0 25px}
+.flow-top::after{content:"";position:absolute;bottom:0;left:0;right:0;height:16px;background:url('./assets/greek-meander.svg') center / 64px 16px repeat-x;pointer-events:none}
+.flow-shell .flow-brand{gap:0;display:block;line-height:1;text-decoration:none;min-width:0}
+.flow-shell .flow-brand .agora-wordmark{display:block;width:220px;height:auto;max-width:100%}
+.flow-shell .flow-brand small{font-size:.875rem;line-height:1.4;max-width:none;color:#6c6249;letter-spacing:.025em;margin-top:5px}
+.flow-shell h1,.flow-shell h2{color:#373b2c;text-shadow:0 1px #fffdf2}
+.flow-shell .eyebrow{color:#78623b}
+.flow-shell .muted,.flow-shell .pagehead p,.flow-shell .where-now,.flow-shell .flow-action>p,.flow-shell .footnote{color:var(--muted-ink)}
+.flow-shell .where-now strong{color:#4d5339}
+.flow-shell .goal-strip{border-left:4px solid #a38248;background:var(--stone-grain),linear-gradient(115deg,#eee1c3,#f6edd9);box-shadow:inset 0 1px #fff9e9,0 2px 0 #baa47b4d;border-radius:2px 9px 6px 2px}
+.flow-shell .card{background:var(--stone-grain),linear-gradient(130deg,#fffaf0,#f7efdf);border-color:#d1bd99;border-radius:8px 12px 9px 10px;box-shadow:0 3px 0 #a88f6630,inset 0 1px #fffdf3}
+.flow-shell .method-intro{position:relative;background:var(--stone-grain),linear-gradient(118deg,#e8d9b8,#faf0d9 60%,#e8d5b0);border:5px double #b6a079;border-radius:4px;box-shadow:0 5px 0 #ab916441,inset 0 0 30px #91764b13}
+.flow-shell .method-intro::before,.flow-shell .method-intro::after{content:"";position:absolute;top:9px;bottom:9px;width:4px;border-left:1px solid #c5ae80;border-right:1px solid #c5ae80;pointer-events:none}
+.flow-shell .method-intro::before{left:7px}.flow-shell .method-intro::after{right:7px}
+.flow-shell .method-source,.flow-shell .coach-cue,.flow-shell .task-card,.flow-shell .info,.flow-shell .learner-support,.flow-shell .role-card{background:var(--stone-grain),linear-gradient(120deg,#f1e7ce,#faf3e3);border-color:#d7c6a5;border-radius:6px 10px 8px 7px}
+.flow-shell .say{border-color:#a78b54}.flow-shell .say>span{color:#76613d}
+.flow-shell .comparison>div{background:#f0e6ce;border-color:#d3c09a}
+.flow-shell .pill,.flow-shell .observations-list strong{background:#e9ddbf;color:#5c5037}
+.flow-shell .journal-entries>article,.flow-shell .module{background:var(--stone-grain),linear-gradient(120deg,#faf3e2,#eee1c5);border-color:#d1bc96}
+.flow-shell .module-symbol{background:#ded0ab;color:#64532e}
+.flow-shell .learner-title .avatar,.flow-shell .avatar{background:#e3d6b4;color:#554e32;border:1px solid #bda980;box-shadow:inset 0 1px #fff8e8}
+.flow-shell .avatar.a1{background:#e4cdb9}.flow-shell .avatar.a2{background:#d7d9b5}
+/* Every actionable surface shares the same tactile limestone. */
+.flow-shell :is(button,.btn){--button-image:var(--stone-light);background-image:var(--stone-grain),var(--button-image);background-color:#e8d8b5;color:#403b2d;border:1px solid #bba37b;border-bottom:4px solid #a58a60;border-radius:8px 13px 9px 11px;box-shadow:inset 0 2px 0 #fff9e9,inset 2px 0 0 #fff8e48c,inset -2px -2px 0 #a0835147,0 3px 5px #66522f17;text-shadow:0 1px #fff9e39c;transition:transform .15s ease,box-shadow .15s ease,filter .15s ease}
+.flow-shell :is(button,.btn):hover:not(:disabled){background-image:var(--stone-grain),var(--button-image);filter:brightness(1.035);transform:translateY(-1px)}
+.flow-shell :is(button,.btn):active:not(:disabled){transform:translateY(2px);box-shadow:inset 0 2px 3px #5c482d30,inset 1px 0 #fff5dc,0 1px 1px #71572f25}
+.flow-shell :is(.btn.primary,button.active,.rating button.active,.rating>.primary,.option.chosen,.rounds button.complete){--button-image:var(--stone-dark);background-image:var(--stone-grain),var(--button-image);color:#fff6df;border-color:#696743;border-bottom-color:#343d29;box-shadow:inset 0 2px 0 #aaa77c,inset 2px 0 #99966c70,inset -2px -2px #353e2866,0 3px 5px #3c35232b;text-shadow:0 1px 1px #272c22}
+.flow-shell .option.wrong{--button-image:linear-gradient(165deg,#9b6249,#8e513b);background-image:var(--stone-grain),var(--button-image);color:#fff9e6;border-color:#9e6042;border-bottom-color:#663b2b;text-shadow:0 1px #633721}
+.flow-shell :is(button,.btn):disabled{filter:saturate(.4);opacity:.55;transform:none;cursor:default}
+.flow-shell .option:disabled{opacity:1}.flow-shell .option:disabled:not(.chosen):not(.wrong){background-image:var(--stone-grain),linear-gradient(165deg,#f0e8d6,#e3d8bf);color:#68624e;border-color:#c8bda3}
+.flow-shell :is(button,a,input,select,textarea):focus-visible{outline:3px solid #8a4e27;outline-offset:4px}
+.flow-shell .phase-nav button{border-radius:8px 12px 7px 10px}
+.flow-shell .phase-nav button:nth-child(2n){border-radius:11px 7px 12px 8px}
+.flow-shell .phase-nav button>span{box-shadow:inset 0 1px 2px #57472725;border-color:#95815d}
+.flow-shell .phase-nav button.active>span{border-color:#dad2a9}
+.flow-shell .btn.primary{box-shadow:inset 0 2px #aaa77c,inset -2px -2px #353e2866,0 5px 0 #c2ad8259}
+.flow-shell .checkline input{accent-color:#626444}
+.flow-shell :is(input:not([type=checkbox]),select,textarea){background:#fffaf0;border-color:#b9a786;color:#383b2e;box-shadow:inset 0 2px 4px #6d573211}
+/* Three individual stone blocks sit on a low paving-stone ledge. */
+.flow-shell .bottom-nav{background:var(--stone-grain),linear-gradient(#c8b68e,#a88f65);border:1px solid #988059;border-top:3px solid #f5e6c3;border-radius:13px 19px 0 0;box-shadow:0 -5px 25px #57452626,inset 0 2px 0 #a58c61;padding-top:10px;padding-bottom:calc(12px + env(safe-area-inset-bottom));gap:10px}
+.flow-shell .bottom-nav button{position:relative;min-height:67px;border:1px solid #b09a72;border-bottom:5px solid #92764e;border-radius:16px 9px 18px 8px / 10px 17px 12px 19px;box-shadow:inset 0 3px #fff4d4,inset 2px 0 #fff7dfb3,inset -3px -3px #ab8b594d,0 3px 2px #6d522a2e;font-weight:700}
+.flow-shell .bottom-nav button::before{content:"";position:absolute;inset:4px;pointer-events:none;border:1px solid #fff6dc55;border-radius:inherit;clip-path:polygon(0 0,43% 0,43% 20%,48% 20%,48% 0,100% 0,100% 100%,71% 100%,71% 80%,67% 80%,67% 100%,0 100%)}
+.flow-shell .bottom-nav button:nth-child(2){border-radius:8px 15px 10px 13px}
+.flow-shell .bottom-nav button:nth-child(3){border-radius:12px 8px 14px 9px}
+.flow-shell .bottom-nav button.active{border-color:#6c6745;border-bottom-color:#323d2a;box-shadow:inset 0 3px #b1a477,inset 2px 0 #8e8c6177,inset -3px -3px #303a2766,0 3px 2px #69532e55}
+.flow-shell .progressbar{background:#dfd2b0}.flow-shell .progressbar>span{background:#77764e}
+.flow-shell .celebrate{background:var(--stone-grain),linear-gradient(120deg,#eee0bc,#f7efd8);border-color:#c4aa78;color:#45452e}
+.flow-shell .celebrate>.icon{color:#90723c}
+.loading{max-width:700px;width:100%;padding:32px 22px;background:#fbf3e4ed;border:1px solid #d1bd99;border-radius:8px}
+.loading h1{font-size:clamp(1.8rem,5vw,3rem);overflow-wrap:break-word}
+.loading .btn{background-image:var(--stone-grain),var(--stone-dark);color:#fff6df;border:1px solid #696743;border-bottom:4px solid #343d29;border-radius:9px 13px 8px 11px;box-shadow:inset 0 2px #aaa77c}
+@media(min-width:1450px){.flow-shell .main{max-width:1192px}.flow-shell .flow-top{min-height:132px}}
+@media(max-width:920px){body{background-size:auto 1200px}.flow-shell .main{background:linear-gradient(90deg,#f9f0dfeb,#fbf5e9f2 10%,#fbf5e9f2 90%,#f9f0dfeb)}}
+@media(max-width:640px){body{background-size:auto 1000px;background-position:center top}.flow-shell .main{background:linear-gradient(90deg,#f4e8d2df,#fbf3e4eb 7%,#fbf3e4eb 93%,#f4e8d2df)}.flow-shell .flow-top{min-height:112px;padding:12px 0 24px;align-items:center}.flow-shell .flow-brand .agora-wordmark{width:176px}.flow-shell .flow-brand small{max-width:175px;font-size:.875rem;letter-spacing:0}.flow-shell .flow-top>.btn{max-width:121px;flex-shrink:0}.flow-top::after{height:12px;background-size:48px 12px}.flow-shell .bottom-nav{gap:7px;padding-left:9px;padding-right:9px;padding-top:8px}.flow-shell .bottom-nav button{min-height:66px}.flow-shell .method-intro{padding:24px 22px}.flow-shell .card{border-radius:6px 10px 7px 9px}}
+@media(max-width:359px){.flow-shell .flow-brand .agora-wordmark{width:151px}.flow-shell .flow-brand small{max-width:151px}.flow-shell .flow-top>.btn{max-width:111px;padding:9px;font-size:.875rem}.flow-shell .bottom-nav{gap:6px;padding-left:7px;padding-right:7px}.flow-shell .bottom-nav button{font-size:.875rem;gap:4px}.flow-shell .method-intro{padding:22px 18px}}
+@media(prefers-reduced-motion:reduce){.flow-shell :is(button,.btn){transition:none}.flow-shell :is(button,.btn):hover:not(:disabled){transform:none}}
+@media print{body{background:white}body::before,.flow-top::after{display:none}.flow-shell .main,.flow-shell .card,.flow-shell .method-intro{background:white;box-shadow:none;border:0}.flow-shell h1,.flow-shell h2{text-shadow:none}}
+/* A brief attribution stays visible; references open only when needed. */
+.flow-shell .lesson-basis{border-left:3px solid #a78b54}
+.flow-shell .lesson-basis>h3{margin-bottom:10px}
+.flow-shell .lesson-basis>p{margin-bottom:12px;max-width:850px;line-height:1.6}
+.flow-shell .basis-links{padding:0;margin:0;border:0}
+.flow-shell .basis-links>summary{min-height:44px;padding:10px 0;font-size:1rem;font-weight:600;cursor:pointer;color:#625333}
+.flow-shell .basis-links .actions{margin:6px 0 2px}
+.flow-shell .basis-links .btn{font-size:.9375rem;max-width:100%;text-align:center}

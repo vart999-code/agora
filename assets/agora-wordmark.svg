@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 4 335 79" role="img" aria-labelledby="title">
+  <title id="title">AGORA</title>
+  <defs><linearGradient id="bronze" x2="0" y2="1"><stop stop-color="#75613c"/><stop offset=".48" stop-color="#3d4030"/><stop offset="1" stop-color="#5b4d30"/></linearGradient></defs>
+  <!-- Original Latin letterforms, with the geometry of a Greek inscription. -->
+  <g fill="none" stroke="url(#bronze)" stroke-width="7" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M12 65 35 13 58 65M21 45H49M8 65H19M51 65H62M29 13H41"/>
+    <path d="M126 22 116 13H91L78 26V52L91 65H116L126 55V41H107M119 41H132"/>
+    <path d="M158 13H184L197 26V52L184 65H158L145 52V26Z"/>
+    <path d="M218 65V13H247L258 24V32L247 43H218M240 43 259 65M212 13H224M212 65H224M253 65H265"/>
+    <path d="M285 65 308 13 331 65M294 45H322M281 65H292M324 65H335M302 13H314"/>
+  </g>
+  <g fill="none" stroke="#aa8b4c" stroke-width="1.2"><path d="M9 77H129M210 77H334"/><path d="m159 77 13-5 13 5-13 5Z"/></g>
+</svg>

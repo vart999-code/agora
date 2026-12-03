@@ -1,0 +1,540 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "АГОРА: схема файла индивидуального и командного прогресса",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "players",
+    "sessions",
+    "history"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "players": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "age"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "age": {
+            "enum": [
+              8,
+              11
+            ]
+          }
+        }
+      }
+    },
+    "sessions": {
+      "type": "object",
+      "maxProperties": 48,
+      "propertyNames": {
+        "pattern": "^([1-9]|[1-3][0-9]|4[0-8])$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/session"
+      }
+    },
+    "history": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "required": [
+          "lessonId",
+          "result"
+        ],
+        "properties": {
+          "lessonId": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 48
+          },
+          "result": {
+            "$ref": "#/$defs/session"
+          },
+          "reason": {
+            "enum": [
+              "participants",
+              "repeat",
+              "edit"
+            ]
+          }
+        }
+      }
+    },
+    "currentLesson": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 48
+    },
+    "roster": {
+      "type": "object",
+      "required": [
+        "version",
+        "nextId",
+        "learners",
+        "defaultIds"
+      ],
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "nextId": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 1000000
+        },
+        "learners": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/learner"
+          }
+        },
+        "defaultIds": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/learnerId"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "flags": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "boolean"
+      }
+    },
+    "answers": {
+      "type": "object",
+      "maxProperties": 4,
+      "propertyNames": {
+        "pattern": "^[0-3]$"
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": -1,
+        "maximum": 2
+      }
+    },
+    "rubric": {
+      "type": "object",
+      "maxProperties": 3,
+      "propertyNames": {
+        "pattern": "^[0-2]$"
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 2
+      }
+    },
+    "session": {
+      "type": "object",
+      "required": [
+        "step",
+        "checkin",
+        "solo",
+        "rounds",
+        "answers",
+        "rubrics",
+        "notes",
+        "reflection",
+        "timer",
+        "done"
+      ],
+      "properties": {
+        "step": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "checkin": {
+          "$ref": "#/$defs/rubric"
+        },
+        "solo": {
+          "$ref": "#/$defs/flags"
+        },
+        "rounds": {
+          "$ref": "#/$defs/flags"
+        },
+        "answers": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/answers"
+          }
+        },
+        "rubrics": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/rubric"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "string",
+            "maxLength": 300
+          }
+        },
+        "reflection": {
+          "$ref": "#/$defs/flags"
+        },
+        "timer": {
+          "type": "object",
+          "required": [
+            "step",
+            "remaining",
+            "running",
+            "deadline"
+          ],
+          "properties": {
+            "step": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "remaining": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 540
+            },
+            "running": {
+              "type": "boolean"
+            },
+            "deadline": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "description": "Legacy compatibility field. Parent V4 has no timer controls; stored timers are paused on loading."
+        },
+        "done": {
+          "type": "boolean"
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "earnedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "teacher": {
+          "type": "object",
+          "description": "Необязательное расширение версии 2 для взрослого ведущего. Старые записи остаются совместимыми.",
+          "required": [
+            "version",
+            "prep",
+            "activeRound",
+            "activePlayer",
+            "activeQuestion",
+            "reflectionPlayer",
+            "lessonNote",
+            "conditions",
+            "assessmentSource",
+            "firstAnswers"
+          ],
+          "properties": {
+            "version": {
+              "const": 2
+            },
+            "prep": {
+              "$ref": "#/$defs/flags"
+            },
+            "activeRound": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "activePlayer": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "activeQuestion": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "reflectionPlayer": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "lessonNote": {
+              "type": "string",
+              "maxLength": 600
+            },
+            "conditions": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "string",
+                "maxLength": 300
+              }
+            },
+            "assessmentSource": {
+              "enum": [
+                "adult",
+                "legacy"
+              ]
+            },
+            "firstAnswers": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/answers",
+                    "minProperties": 4
+                  }
+                ]
+              }
+            },
+            "firstSpeechPlayer": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "firstSpeech": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/firstSpeech"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "flow": {
+          "$ref": "#/$defs/flow"
+        },
+        "participants": {
+          "$ref": "#/$defs/participants"
+        },
+        "archivedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "flow": {
+      "type": "object",
+      "required": [
+        "version",
+        "phase",
+        "methodRead",
+        "facts",
+        "notObserved",
+        "savedAt"
+      ],
+      "properties": {
+        "version": {
+          "const": 3
+        },
+        "phase": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "methodRead": {
+          "type": "boolean"
+        },
+        "facts": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "notObserved": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/flags"
+          }
+        },
+        "savedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "maxPhase": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "checklistStep": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "firstChecklistVersion": {
+          "const": 1
+        }
+      }
+    },
+    "learnerSnapshot": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "age"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(legacy-[0-2]|learner-[1-9][0-9]{0,5})$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "age": {
+          "enum": [
+            8,
+            11
+          ]
+        }
+      }
+    },
+    "learner": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/learnerSnapshot"
+        },
+        {
+          "type": "object",
+          "required": [
+            "archived"
+          ],
+          "properties": {
+            "archived": {
+              "type": "boolean"
+            }
+          }
+        }
+      ]
+    },
+    "learnerId": {
+      "type": "string",
+      "pattern": "^(legacy-[0-2]|learner-[1-9][0-9]{0,5})$"
+    },
+    "participants": {
+      "type": "object",
+      "required": [
+        "version",
+        "ids",
+        "snapshot"
+      ],
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/learnerId"
+          }
+        },
+        "snapshot": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/learnerSnapshot"
+          }
+        }
+      }
+    },
+    "firstSpeech": {
+      "type": "object",
+      "required": [
+        "performed",
+        "rubrics",
+        "notObserved",
+        "conditions",
+        "recordedAt"
+      ],
+      "properties": {
+        "performed": {
+          "type": "boolean"
+        },
+        "rubrics": {
+          "$ref": "#/$defs/rubric"
+        },
+        "notObserved": {
+          "$ref": "#/$defs/flags"
+        },
+        "conditions": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "recordedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  },
+  "description": "Parent V4 remains compatible with schemaVersion 1 journals. players retains the original three legacy profiles for migration. Optional roster gives stable learner IDs; each attempt has participants.ids and matching immutable snapshot. The three array slots belong to that attempt, not globally to a pupil; only selected slots (1–3) are evaluated. Archived profiles and attempts remain in the journal. Names must be unique, IDs must reference known learners, defaults must reference active learners; semantic checks are in model.js and roster-model.js. Age 8 selects support 8–10; 11 selects 11–12. A saved report is frozen. flow v3 has five phases, reached maxPhase, checklistStep (0 group facts, then 1..participant count), tri-state facts and explicit notObserved. done records full participation, not mastery. savedAt without done is a partial report. Missing observation is distinct from zero. firstAnswers preserves the first full quiz attempt. Legacy timer fields remain for import only. currentLesson is the resume pointer; inspecting a history report does not change it. Optional teacher.firstSpeech snapshots first-lesson speech observations before examples/training; null means not captured, performed=false means explicitly skipped with no grades. firstSpeechPlayer is the child cursor. In lesson 1 checklistStep 0..n-1 reviews children, n reviews group facts; other lessons retain group facts first."
+}
