@@ -1,4 +1,4 @@
-import {tr,html,locale,dateLocale,translateData,translationFailed,LANGUAGE_KEY,DRAFT_KEY,validDraft} from './i18n.js?v=hy1';
+import {tr,html,locale,dateLocale,translateData,translationFailed,LANGUAGE_KEY,DRAFT_KEY,validDraft} from './i18n.js?v=brand10';
 // First-lesson observations are saved before the example and remain distinct
 // from later practice. Optional fields keep pre-existing journals compatible.
 export const FIRST_PRACTICE_STEPS=[0,2,3];

@@ -1,4 +1,4 @@
-import {tr,html,locale,dateLocale,translateData,translationFailed,LANGUAGE_KEY,DRAFT_KEY,validDraft} from './i18n.js?v=hy1';
+import {tr,html,locale,dateLocale,translateData,translationFailed,LANGUAGE_KEY,DRAFT_KEY,validDraft} from './i18n.js?v=brand10';
 export const modules=[[tr('Первый шаг'),tr('Знакомимся со сценой и учимся поддерживать')],[tr('Слова звучат ясно'),tr('Голос, паузы и точные слова')],[tr('Мастер историй'),tr('Превращаем события в связный рассказ')],[tr('Сила мысли'),tr('Объясняем, доказываем, убеждаем')],[tr('Искусство диалога'),tr('Слушаем и понимаем друг друга')],[tr('Смелая импровизация'),tr('Находим слова в новой ситуации')],[tr('Живая сцена'),tr('Соединяем речь, голос и жест')],[tr('Путь к победе'),tr('Готовим выступление и замечаем рост')]];
 
 export const methodLabels={dialogue:tr('Диалогическое обучение'),narrative:tr('Структура рассказа'),feedback:tr('Обратная связь'),retrieval:tr('Воспроизведение по памяти'),practice:tr('Практика выступления'),exposure:tr('Маленький шаг к выступлению')};

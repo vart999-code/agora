@@ -1,11 +1,11 @@
-import {tr,html,locale,dateLocale,translateData,translationFailed,LANGUAGE_KEY,DRAFT_KEY,validDraft} from './i18n.js?v=hy1';
-import {createState,validateImport,saveState,scoreQuiz,rolesFor} from './model.js?v=hy1';
-import {createSession,createTeacher,STEP_MINUTES,completionIssues,chooseNextPractice,captureFirstAnswers} from './instructor-model.js?v=hy1';
-import {PHASES,FACTS,ensureFlow,reported,currentLesson,reportIssues,recordObservation,saveReport} from './flow-model.js?v=hy1';
-import {LEGACY_IDS,MAX_LEARNERS,ensureRoster,ensureParticipants,learnersFor,idsFor,slotsFor,hasWork,addLearner,applyParticipants,allAttempts,attemptsFor,completedFor,validateRoster} from './roster-model.js?v=hy1';
-import {FIRST_PRACTICE_STEPS,firstPracticeStep,ensureFirstSpeech,firstSpeechReady,captureFirstSpeech} from './first-speech.js?v=hy1';
-import {esc,icon,modules} from './ui.js?v=hy1';
-import {scienceScreen} from './evidence-view.js?v=hy1';
+import {tr,html,locale,dateLocale,translateData,translationFailed,LANGUAGE_KEY,DRAFT_KEY,validDraft} from './i18n.js?v=brand10';
+import {createState,validateImport,saveState,scoreQuiz,rolesFor} from './model.js?v=brand10';
+import {createSession,createTeacher,STEP_MINUTES,completionIssues,chooseNextPractice,captureFirstAnswers} from './instructor-model.js?v=brand10';
+import {PHASES,FACTS,ensureFlow,reported,currentLesson,reportIssues,recordObservation,saveReport} from './flow-model.js?v=brand10';
+import {LEGACY_IDS,MAX_LEARNERS,ensureRoster,ensureParticipants,learnersFor,idsFor,slotsFor,hasWork,addLearner,applyParticipants,allAttempts,attemptsFor,completedFor,validateRoster} from './roster-model.js?v=brand10';
+import {FIRST_PRACTICE_STEPS,firstPracticeStep,ensureFirstSpeech,firstSpeechReady,captureFirstSpeech} from './first-speech.js?v=brand10';
+import {esc,icon,modules} from './ui.js?v=brand10';
+import {scienceScreen} from './evidence-view.js?v=brand10';
 
 let storage,state,recovery=false,storageOK=true;
 try{storage=window.localStorage;const raw=storage.getItem('agora-v1');if(raw){try{state=JSON.parse(raw);validateImport(state);if(!state.roster&&!storage.getItem('agora-before-parent-v4'))storage.setItem('agora-before-parent-v4',raw)}catch{storage.setItem('agora-recovery',raw);recovery=true;state=createState()}}else state=createState()}catch{storage={getItem(){return null},setItem(){throw Error('Storage unavailable')}};state=state||createState();storageOK=false}

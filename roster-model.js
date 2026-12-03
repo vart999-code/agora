@@ -1,4 +1,4 @@
-import {tr,html,locale,dateLocale,translateData,translationFailed,LANGUAGE_KEY,DRAFT_KEY,validDraft} from './i18n.js?v=hy1';
+import {tr,html,locale,dateLocale,translateData,translationFailed,LANGUAGE_KEY,DRAFT_KEY,validDraft} from './i18n.js?v=brand10';
 // Stable learner identities; the three storage slots belong to a lesson attempt.
 export const LEGACY_IDS=['legacy-0','legacy-1','legacy-2'];
 export const MAX_LEARNERS=12;

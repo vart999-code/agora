@@ -1,5 +1,5 @@
-import {tr,html,locale,dateLocale,translateData,translationFailed,LANGUAGE_KEY,DRAFT_KEY,validDraft} from './i18n.js?v=hy1';
-import {esc,icon} from './ui.js?v=hy1';
+import {tr,html,locale,dateLocale,translateData,translationFailed,LANGUAGE_KEY,DRAFT_KEY,validDraft} from './i18n.js?v=brand10';
+import {esc,icon} from './ui.js?v=brand10';
 
 const questions={
  E01:tr('Как учить связному рассказу'),

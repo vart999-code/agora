@@ -1,7 +1,7 @@
-import {tr,html,locale,dateLocale,translateData,translationFailed,LANGUAGE_KEY,DRAFT_KEY,validDraft} from './i18n.js?v=hy1';
-import {slotsFor} from './roster-model.js?v=hy1';
+import {tr,html,locale,dateLocale,translateData,translationFailed,LANGUAGE_KEY,DRAFT_KEY,validDraft} from './i18n.js?v=brand10';
+import {slotsFor} from './roster-model.js?v=brand10';
 // V3 adds an adult workflow without changing the original quiz or rubric values.
-import {completionIssues} from './instructor-model.js?v=hy1';
+import {completionIssues} from './instructor-model.js?v=brand10';
 export const PHASES=[tr('Методика'),tr('Занятие'),tr('Тест'),tr('Чек-лист'),tr('Результаты')];
 export const FACTS=[tr('Каждый ребёнок получил личную речевую пробу'),tr('Проведены три раунда, каждый побывал во всех ролях'),tr('Записаны фактические ответы всех троих на четыре вопроса'),tr('Каждый получил один конкретный совет и возможность повторить фрагмент'),tr('С каждым обсуждены личный итог и помощь товарища')];
 export function ensureFlow(s){

@@ -1,6 +1,6 @@
-import {tr,html,locale,dateLocale,translateData,translationFailed,LANGUAGE_KEY,DRAFT_KEY,validDraft} from './i18n.js?v=hy1';
-import {slotsFor} from './roster-model.js?v=hy1';
-import {validateFirstSpeech} from './first-speech.js?v=hy1';
+import {tr,html,locale,dateLocale,translateData,translationFailed,LANGUAGE_KEY,DRAFT_KEY,validDraft} from './i18n.js?v=brand10';
+import {slotsFor} from './roster-model.js?v=brand10';
+import {validateFirstSpeech} from './first-speech.js?v=brand10';
 export const STEP_MINUTES=[2,5,5,9,6,3];
 export function createTeacher(existing=null){
  const hasRatings=existing?.rubrics?.some(r=>Object.keys(r).length>0);

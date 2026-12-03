@@ -1,4 +1,4 @@
-import {tr,locale} from './i18n.js?v=hy1';
+import {tr,locale} from './i18n.js?v=brand10';
 document.title=tr('АГОРА — исследование');
 if(locale==='hy'){
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);

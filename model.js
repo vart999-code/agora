@@ -1,7 +1,7 @@
-import {tr,html,locale,dateLocale,translateData,translationFailed,LANGUAGE_KEY,DRAFT_KEY,validDraft} from './i18n.js?v=hy1';
-import {slotsFor,idsFor,validateRoster,validateParticipants,LEGACY_IDS} from './roster-model.js?v=hy1';
-import {validateFlow} from './flow-model.js?v=hy1';
-import {validateTeacher} from './instructor-model.js?v=hy1';
+import {tr,html,locale,dateLocale,translateData,translationFailed,LANGUAGE_KEY,DRAFT_KEY,validDraft} from './i18n.js?v=brand10';
+import {slotsFor,idsFor,validateRoster,validateParticipants,LEGACY_IDS} from './roster-model.js?v=brand10';
+import {validateFlow} from './flow-model.js?v=brand10';
+import {validateTeacher} from './instructor-model.js?v=brand10';
 export const STORAGE_KEY='agora-v1';
 export function createState(){return {schemaVersion:1,players:[{id:0,name:tr('Оратор 1'),age:8},{id:1,name:tr('Оратор 2'),age:8},{id:2,name:tr('Оратор 3'),age:11}],sessions:{},history:[]}}
 export function loadState(storage){try{const raw=storage.getItem(STORAGE_KEY);if(!raw)return createState();const data=JSON.parse(raw);validateImport(data);return data}catch{return createState()}}
